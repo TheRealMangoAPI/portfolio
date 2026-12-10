@@ -17,12 +17,11 @@ export const PROJECT_ITEMS = [
     projectLink: 'https://mythora.de',
   },
   {
-    title: 'Fruity Dev',
-    notice: '[Under Development]',
-    image: '/projects/fruity-dev.png',
+    title: 'Fruity Bio',
+    image: '/projects/fruity-bio.png',
     description:
-      'Fruity Dev offers professional web development services, specializing in building high-quality, scalable web applications. We focus on delivering exceptional user experiences and robust solutions tailored to your business needs.',
-    projectLink: 'https://fruity.dev',
+      'Fruity Bio lets anyone create a free bio page with their links, music, Discord presence and widgets. Every customization feature is included, no paywalls, no premium tier.',
+    projectLink: 'https://fruity.bio',
   },
   {
     title: 'Portfolio Website',
