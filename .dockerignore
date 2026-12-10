@@ -1,0 +1,9 @@
+node_modules
+.next
+.git
+.github
+.env*
+.vercel
+Dockerfile
+.dockerignore
+README.md
