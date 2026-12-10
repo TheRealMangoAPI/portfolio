@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { HomelabComingSoon } from '@/components/homelab-coming-soon'
-import { Navigation } from '@/components/navigation'
 import { PageBackground } from '@/components/page-background'
 
 export const metadata: Metadata = {
@@ -12,7 +11,6 @@ export default function HomelabPage() {
   return (
     <div className="min-h-screen w-full relative bg-black">
       <PageBackground />
-      <Navigation />
       <HomelabComingSoon />
     </div>
   )
