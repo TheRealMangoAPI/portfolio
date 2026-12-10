@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 
 import { Popover } from '@heroui/react'
 import { Icon } from '@iconify/react'
+import { useEffect, useRef, useState } from 'react'
 
 import { BentoBox, BentoBoxItem } from '@/components/ui/bento-box'
 import { Section, SectionTitle } from '@/components/ui/section'
@@ -127,16 +128,33 @@ function InterestsItem({
   icon: ReactNode
   content: string
 }) {
+  const [isOpen, setIsOpen] = useState(false)
+  const itemRef = useRef<HTMLLIElement>(null)
+  const popoverRef = useRef<HTMLElement>(null)
+
+  // Non-modal popovers keep the page scrollable but don't close on outside clicks by themselves
+  useEffect(() => {
+    if (!isOpen)
+      return
+    const onPointerDown = (e: PointerEvent) => {
+      const target = e.target as Node
+      if (!itemRef.current?.contains(target) && !popoverRef.current?.contains(target))
+        setIsOpen(false)
+    }
+    document.addEventListener('pointerdown', onPointerDown)
+    return () => document.removeEventListener('pointerdown', onPointerDown)
+  }, [isOpen])
+
   return (
-    <li>
-      <Popover>
+    <li ref={itemRef}>
+      <Popover isOpen={isOpen} onOpenChange={setIsOpen}>
         <Popover.Trigger className="flex w-full cursor-pointer flex-row items-center rounded-md border border-border px-2 py-1.5 sm:py-1 text-xs sm:text-sm min-h-[36px] sm:min-h-[32px] hover:bg-default transition-colors">
           <span className="mr-1.5 sm:mr-2 shrink-0">{icon}</span>
           <span className="truncate">{children}</span>
         </Popover.Trigger>
-        <Popover.Content placement="bottom">
+        <Popover.Content placement="bottom" offset={8} isNonModal ref={popoverRef} className="rounded-xl border border-border">
           <Popover.Arrow />
-          <Popover.Dialog className="max-w-[200px] sm:max-w-[225px] break-words px-1 py-2 text-xs sm:text-sm">
+          <Popover.Dialog className="max-w-[220px] sm:max-w-[240px] break-words px-3 py-2 text-xs sm:text-sm">
             {content}
           </Popover.Dialog>
         </Popover.Content>

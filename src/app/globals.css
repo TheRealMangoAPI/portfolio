@@ -9,6 +9,14 @@
 [data-theme="dark"] {
   --accent: #fbbf24;
   --accent-foreground: #0a0a0a;
+  /* v3 defaults are too faint on this dark background */
+  --border: #3f3f46;
+  --separator: #52525b;
+}
+
+/* v2-style bordered buttons: 2px instead of v3 hairline */
+.button--outline {
+  border-width: 2px;
 }
 
 @theme {
