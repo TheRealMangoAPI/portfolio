@@ -9,7 +9,7 @@ const aj = arcjet({
     protectSignup({
       email: {
         mode: 'LIVE',
-        block: ['DISPOSABLE', 'NO_MX_RECORDS', 'INVALID'],
+        deny: ['DISPOSABLE', 'NO_MX_RECORDS', 'INVALID'],
       },
       bots: {
         mode: 'LIVE',

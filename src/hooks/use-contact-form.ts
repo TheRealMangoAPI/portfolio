@@ -34,10 +34,9 @@ export function useContactForm(): UseContactFormReturn {
   const [touchedFields, setTouchedFields] = useState<Set<keyof ContactFormData>>(new Set())
 
   const validateField = useCallback((field: keyof ContactFormData, value: string, showError = false) => {
-    try {
-      const fieldSchema = contactFormSchema.pick({ [field]: true })
-      fieldSchema.parse({ [field]: value })
+    const result = contactFormSchema.shape[field].safeParse(value)
 
+    if (result.success) {
       setErrors((prev) => {
         const newErrors = { ...prev }
         delete newErrors[field]
@@ -45,16 +44,15 @@ export function useContactForm(): UseContactFormReturn {
       })
       return true
     }
-    catch (error: any) {
-      const zodError = error.errors?.[0]
-      if (zodError && (showError || touchedFields.has(field))) {
-        setErrors(prev => ({
-          ...prev,
-          [field]: zodError.message,
-        }))
-      }
-      return false
+
+    const issue = result.error.issues[0]
+    if (issue && (showError || touchedFields.has(field))) {
+      setErrors(prev => ({
+        ...prev,
+        [field]: issue.message,
+      }))
     }
+    return false
   }, [touchedFields])
 
   const updateField = useCallback((field: keyof ContactFormData, value: string) => {
@@ -136,9 +134,9 @@ export function useContactForm(): UseContactFormReturn {
       }
     }
     catch (error: any) {
-      if (error.errors) {
+      if (error.issues) {
         const fieldErrors: FormErrors = {}
-        error.errors.forEach((err: any) => {
+        error.issues.forEach((err: any) => {
           const field = err.path[0] as keyof ContactFormData
           fieldErrors[field] = err.message
         })
