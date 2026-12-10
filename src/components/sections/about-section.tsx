@@ -10,7 +10,7 @@ import { Section, SectionTitle } from '@/components/ui/section'
 
 export function AboutSection() {
   return (
-    <Section className="flex-col pt-16 sm:pt-24 lg:pt-36">
+    <Section id="about" className="flex-col pt-16 sm:pt-24 lg:pt-36">
       <SectionTitle
         title="A Glimpse Into My World"
         subTitle="ABOUT ME"
@@ -20,8 +20,8 @@ export function AboutSection() {
         <BentoBoxItem className="col-span-1">
           <h3 className="text-base sm:text-lg font-semibold">Who Am I?</h3>
           <p className="mt-2 text-xs sm:text-sm text-foreground-500">
-            I&apos;m a 16-year-old guy from Switzerland who loves to code and build
-            things. I&apos;ve been coding for 5 years now and I&apos;m passionate about
+            I&apos;m an 18-year-old guy from Switzerland who loves to code and build
+            things. I&apos;ve been coding for 7 years now and I&apos;m passionate about
             web development, design, and technology.
           </p>
         </BentoBoxItem>
@@ -35,7 +35,6 @@ export function AboutSection() {
             <ul className="mt-3 sm:mt-4 grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 lg:grid-cols-5 gap-2 sm:gap-3 lg:gap-4 w-full">
               <ToolboxItem icon={<Icon icon="devicon:nextjs" />}>Next.js</ToolboxItem>
               <ToolboxItem icon={<Icon icon="devicon:tailwindcss" />}>Tailwind</ToolboxItem>
-              <ToolboxItem icon={<Icon icon="simple-icons:vercel" />}>Vercel</ToolboxItem>
               <ToolboxItem icon={<Icon icon="devicon:docker" />}>Docker</ToolboxItem>
               <ToolboxItem icon={<Icon icon="devicon:postgresql" />}>PostgreSQL</ToolboxItem>
               <ToolboxItem icon={<Icon icon="devicon:unity" />}>Unity</ToolboxItem>

@@ -18,5 +18,5 @@ Or visit https://mangoapi.dev to see the live version.
 This project is licensed under the GNU General Public License v3.0 (GPL-3.0).
 See the LICENSE file for details.
 
-Copyright (c) 2025 Ricardo Pernack (https://mangoapi.dev/)
+Copyright (c) 2025-2026 Ricardo Pernack (https://mangoapi.dev/)
 
