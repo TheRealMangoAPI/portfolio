@@ -14,32 +14,29 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
-    "@arcjet/inspect": "1.0.0-beta.15",
-    "@arcjet/next": "1.0.0-beta.11",
+    "@arcjet/inspect": "^1",
+    "@arcjet/next": "^1",
     "@heroui/react": "^2.8.5",
-    "@iconify/react": "^6.0.2",
-    "framer-motion": "^12.23.26",
-    "gsap": "^3.13.0",
-    "next": "16.0.9",
+    "@iconify/react": "^6.0.5",
+    "framer-motion": "^12",
+    "next": "^16",
     "next-themes": "^0.4.6",
-    "react": "19.1.0",
-    "react-dom": "19.1.0",
-    "zod": "^4.0.17"
+    "react": "^19",
+    "react-dom": "^19",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@antfu/eslint-config": "^5.2.1",
-    "@eslint/eslintrc": "^3",
-    "@next/eslint-plugin-next": "^15.5.7",
-    "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9.39.1",
-    "eslint-config-next": "15.4.6",
-    "tailwindcss": "^4",
-    "typescript": "^5"
+    "@antfu/eslint-config": "^10.0.0",
+    "@next/eslint-plugin-next": "^16.5.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.16.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
   }
 }

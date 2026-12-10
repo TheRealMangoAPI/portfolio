@@ -3,7 +3,9 @@ import { Montserrat } from 'next/font/google'
 import { Providers } from '@/components/providers'
 import './globals.css'
 
-const montserrat = Montserrat({ subsets: ['latin'] })
+const montserrat = Montserrat({
+  subsets: ['latin'],
+})
 
 export const metadata: Metadata = {
   title: 'MangoAPI\'s Portfolio',
