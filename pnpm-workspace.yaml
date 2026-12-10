@@ -1,5 +1,9 @@
 minimumReleaseAgeExcludePrune: true
 trustPolicy: no-downgrade
+
+publicHoistPattern:
+  - '*@heroui/*'
+
 shellEmulator: true
 
 allowBuilds:
