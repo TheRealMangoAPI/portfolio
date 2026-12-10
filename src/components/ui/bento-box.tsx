@@ -17,7 +17,7 @@ export function BentoBoxItem({ children, className }: {
   className?: string
 }) {
   return (
-    <Card className={cn('p-4 sm:p-6 lg:p-8', className)}>
+    <Card className={cn('p-4 sm:p-6 lg:p-8 block', className)}>
       {children}
     </Card>
   )

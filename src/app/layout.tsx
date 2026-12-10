@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { Montserrat } from 'next/font/google'
-import { Providers } from '@/components/providers'
 import './globals.css'
 
 const montserrat = Montserrat({
@@ -8,8 +7,16 @@ const montserrat = Montserrat({
 })
 
 export const metadata: Metadata = {
-  title: 'MangoAPI\'s Portfolio',
-  description: 'My personal portfolio showcasing my projects and skills.',
+  metadataBase: new URL('https://mangoapi.dev'),
+  title: {
+    default: 'MangoAPI\'s Portfolio',
+    template: '%s | MangoAPI',
+  },
+  description: '18-year-old developer from Switzerland. Web development, self-hosting and cybersecurity.',
+  openGraph: {
+    siteName: 'MangoAPI',
+    type: 'website',
+  },
 }
 
 export default function RootLayout({
@@ -18,11 +25,9 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${montserrat.className} antialiased`}
-      >
-        <Providers>{children}</Providers>
+    <html lang="en" className="dark" data-theme="dark">
+      <body className={`${montserrat.className} antialiased bg-background text-foreground`}>
+        {children}
       </body>
     </html>
   )

@@ -7,18 +7,8 @@ export const SOCIAL_ITEMS = [
     icon: 'mdi:github',
   },
   {
-    name: 'Instagram',
-    href: LINKS.INSTAGRAM_PROFILE,
-    icon: 'mdi:instagram',
-  },
-  {
-    name: 'YouTube',
-    href: LINKS.YOUTUBE_CHANNEL,
-    icon: 'mdi:youtube',
-  },
-  {
-    name: 'TikTok',
-    href: LINKS.TIKTOK_PROFILE,
-    icon: 'ic:baseline-tiktok',
+    name: 'Discord',
+    href: LINKS.DISCORD_INVITE,
+    icon: 'ic:baseline-discord',
   },
 ]
