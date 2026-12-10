@@ -44,7 +44,9 @@ async function sendToDiscord(name: string, email: string, message: string) {
             },
             {
               name: 'Message',
-              value: message.length > 1024 ? `${message.substring(0, 1021)}...` : message,
+              value: message.length > 1024
+                ? `${message.substring(0, 1021)}...`
+                : message,
               inline: false,
             },
           ],

@@ -28,7 +28,9 @@ export function Project({
 }) {
   return (
     <div
-      className={`flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-x-8 w-full ${idx % 2 === 0 ? 'lg:flex-row-reverse' : ''}`}
+      className={`flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-x-8 w-full ${idx % 2 === 0
+        ? 'lg:flex-row-reverse'
+        : ''}`}
     >
       <Card className="p-3 sm:p-4 w-full flex flex-col h-full">
         <CardHeader>
