@@ -1,0 +1,11 @@
+{
+  "panel": "https://panel.mangoapi.dev",
+  "organization": "mangoapi",
+  "project": "portfolio",
+  "environment": "production",
+  "resource": {
+    "id": "b7fb4053-d1a3-44ff-ad5f-08375e5fad7b",
+    "slug": "web",
+    "name": "Web"
+  }
+}
