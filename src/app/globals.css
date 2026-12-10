@@ -1,11 +1,20 @@
 @import "tailwindcss";
+@import "@heroui/styles";
 
-@plugin '../hero.ts';
-
-@source '../../node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}';
 @custom-variant dark (&:is(.dark *));
 
+/* Brand colors: mango yellow as HeroUI accent, leaf green for gradients */
+:root,
+.dark,
+[data-theme="dark"] {
+  --accent: #fbbf24;
+  --accent-foreground: #0a0a0a;
+}
+
 @theme {
+    --color-mango: #fbbf24;
+    --color-leaf: #00c950;
+
     /* Custom xs breakpoint for extra small devices (480px+) */
     --breakpoint-xs: 480px;
 

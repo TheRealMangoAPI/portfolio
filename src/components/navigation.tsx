@@ -1,9 +1,11 @@
 'use client'
 
-import { Button, Card, Link } from '@heroui/react'
+import { Button, Card } from '@heroui/react'
 import { Icon } from '@iconify/react'
+import NextLink from 'next/link'
 import { useState } from 'react'
 
+import { LinkButton } from '@/components/ui/link-button'
 import { LINKS } from '@/data/links'
 import { NAVIGATION_ITEMS } from '@/data/navigation'
 
@@ -19,25 +21,20 @@ export function Navigation() {
         </div>
         <div className="hidden md:flex flex-row justify-between items-center space-x-2 lg:space-x-4">
           {NAVIGATION_ITEMS.map(item => (
-            <Link
+            <NextLink
               key={item.title}
               href={item.href}
-              className="text-foreground text-sm lg:text-base whitespace-nowrap"
+              className="text-foreground text-sm lg:text-base whitespace-nowrap hover:opacity-75 transition-opacity"
             >
               {item.title}
-            </Link>
+            </NextLink>
           ))}
         </div>
         <div className="shrink-0">
-          <Button
-            as={Link}
-            href={LINKS.GITHUB_REPO}
-            target="_blank"
-            variant="bordered"
-          >
-            <p>Give a Star</p>
+          <LinkButton href={LINKS.GITHUB_REPO} variant="outline">
+            Give a Star
             <Icon icon="mdi:github" width={22} height={22} />
-          </Button>
+          </LinkButton>
         </div>
       </Card>
 
@@ -49,7 +46,7 @@ export function Navigation() {
           </div>
           <Button
             isIconOnly
-            variant="light"
+            variant="ghost"
             aria-label="Toggle menu"
             onPress={() => setIsMenuOpen(!isMenuOpen)}
           >
@@ -65,25 +62,19 @@ export function Navigation() {
           <Card className="mt-2 p-4 bg-black/90 backdrop-blur-xl">
             <nav className="flex flex-col space-y-4">
               {NAVIGATION_ITEMS.map(item => (
-                <Link
+                <NextLink
                   key={item.title}
                   href={item.href}
-                  className="text-foreground text-lg py-2 border-b border-foreground-200/20"
-                  onPress={() => setIsMenuOpen(false)}
+                  className="text-foreground text-lg py-2 border-b border-separator"
+                  onClick={() => setIsMenuOpen(false)}
                 >
                   {item.title}
-                </Link>
+                </NextLink>
               ))}
-              <Button
-                as={Link}
-                href={LINKS.GITHUB_REPO}
-                target="_blank"
-                variant="bordered"
-                className="mt-2"
-              >
+              <LinkButton href={LINKS.GITHUB_REPO} variant="outline" className="mt-2">
                 Give a Star
                 <Icon icon="mdi:github" width={22} height={22} />
-              </Button>
+              </LinkButton>
             </nav>
           </Card>
         )}
